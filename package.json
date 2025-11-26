@@ -1,0 +1,46 @@
+{
+  "name": "s4s-shop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "security:audit": "npm audit --audit-level=moderate",
+    "security:check": "npm run security:audit && npm run lint",
+    "security:headers": "curl -I http://localhost:3000",
+    "security:test-rate-limit": "for i in {1..10}; do curl -X POST http://localhost:3000/api/send-notification -H 'Content-Type: application/json' -d '{\"test\": \"data\"}' -w '\\n%{http_code}\\n'; done"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.4",
+    "@vercel/analytics": "^1.5.0",
+    "bcrypt": "^6.0.0",
+    "clsx": "^2.1.1",
+    "firebase": "^11.10.0",
+    "firebase-admin": "^13.4.0",
+    "framer-motion": "^12.23.0",
+    "motion": "^12.23.22",
+    "next": "15.3.4",
+    "nodemailer": "^6.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-google-recaptcha": "^3.1.0",
+    "sharp": "^0.34.3",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/bcrypt": "^6.0.0",
+    "@types/node": "^20",
+    "@types/nodemailer": "^6.4.19",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/react-google-recaptcha": "^2.1.9",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
